@@ -1,0 +1,20 @@
+{{- range $ns := .Values.namespaces }}
+{{- range $perm := $.Values.permissions }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $perm.role }}-binding-{{ $ns }}
+  namespace: {{ $ns }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ $perm.role }}
+subjects:
+{{- range $email := $perm.user }}
+- apiGroup: rbac.authorization.k8s.io
+  kind: User
+  name: {{ $email }}
+{{- end }}
+---
+{{- end }}
+{{- end }}
